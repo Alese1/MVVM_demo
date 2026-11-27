@@ -4,9 +4,15 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MVVM_demo"
+        xmlns:vm="clr-namespace:MVVM_demo.ViewModels"
         mc:Ignorable="d"
+
         Title="Расчет скидки" Height="300" Width="400"
         FontSize="15">
+
+    <Window.DataContext>
+        <vm:MainWindowViewModel/>
+    </Window.DataContext>
     <Grid Margin="10,30,10,30">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -28,14 +34,16 @@
         <Label Content="Итоговая стоимость" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right"
                VerticalAlignment="Center"/>
 
-        <TextBox Name="PriceTextBox" Grid.Row="0" Grid.Column="1" Margin="10" Height="30"
+        <TextBox  Grid.Row="0" Grid.Column="1" Margin="10" Height="30"
                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"  
-                 TextChanged="PriceTextBox_TextChanged"/>
-        <TextBox Name="DiscountTextBox" Grid.Row="1" Grid.Column="1" Margin="10" Height="30"
+                 Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}"/>
+        <TextBox  Grid.Row="1" Grid.Column="1" Margin="10" Height="30"
                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
-                 TextChanged="DiscountTextBox_TextChanged"/>
-        <CheckBox Name="IncludeNDSCheckBox" Content="Включить НДС" Grid.Row="2" Grid.Column="1" Margin="10"
-                  VerticalContentAlignment="Center" Checked="IncludeNDSCheckBox_Checked" Unchecked="IncludeNDSCheckBox_Unchecked"/>
-        <TextBlock Name="FinalPriceTextBlock" Grid.Row="4" Grid.Column="1" Margin="10"/>
+                 Text="{Binding Persent, UpdateSourceTrigger=PropertyChanged}"/>
+        <CheckBox  Content="Включить НДС" Grid.Row="2" Grid.Column="1" Margin="10"
+                  VerticalContentAlignment="Center" 
+                   IsChecked="{Binding IsNDS}"/>
+        <TextBlock  Grid.Row="4" Grid.Column="1" Margin="10"
+                    Text="{Binding TotalPrice}"/>
     </Grid>
 </Window>

@@ -21,39 +21,5 @@ namespace MVVM_demo
             InitializeComponent();
         }
 
-        private void PriceTextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            Calculate();
-        }
-
-        private void DiscountTextBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            Calculate();
-        }
-
-        private void IncludeNDSCheckBox_Checked(object sender, RoutedEventArgs e)
-        {
-            Calculate();
-        }
-
-        private void IncludeNDSCheckBox_Unchecked(object sender, RoutedEventArgs e)
-        {
-            Calculate();
-        }
-
-        private void Calculate()
-        {
-            if (!decimal.TryParse(PriceTextBox.Text, out var price) ||
-                !decimal.TryParse(DiscountTextBox.Text, out var discount))
-            {
-                FinalPriceTextBlock.Text = "Ошибка ввода";
-                return;
-            }
-            // - скидка
-            var discounted = price * (1 - discount / 100m);
-            //20% НДС
-            var withVat = IncludeNDSCheckBox.IsChecked == true ? discounted * 1.2m : discounted;
-            FinalPriceTextBlock.Text = $"{withVat:f2} рублей";
-        }
     }
 }
