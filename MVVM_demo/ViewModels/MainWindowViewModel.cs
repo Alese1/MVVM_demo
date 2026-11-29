@@ -1,7 +1,9 @@
-﻿using MVVM_demo.Models;
+﻿using MVVM_demo.Commands;
+using MVVM_demo.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows;
 
 namespace MVVM_demo.ViewModels
 {
@@ -11,41 +13,68 @@ namespace MVVM_demo.ViewModels
         private decimal _price = 5000m;
         private decimal _persent = 10m;
         private bool _isNDS = true;
+        private decimal _toalPrice = 0m;
 
-        public decimal TotalPrice => _calculator.FinalPrice(_price, _persent, _isNDS);
+        //результат будет меняться только командой
+        public decimal TotalPrice 
+        {
+            get => _toalPrice;
+            set
+            {
+                SetProperty(ref _toalPrice, value);
+                CopyCommand.RaiseCanExecuteChanged();
+            }
+        } 
+
+        public MainWindowViewModel()
+        {
+            CalculateCommand = new RelayCommand(Calculate);
+            ResetCommand = new RelayCommand(Reset);
+            CopyCommand = new RelayCommand(Copy, () => TotalPrice > 0);
+        }
+        //------свойства
         public decimal Price
         {
             get => _price;
-            set
-            {
-                if (SetProperty(ref _price, value))
-                    NotifyAnoutChangeTotalPrice();
-            }
+            set => SetProperty(ref _price, value);
         }
         public decimal Persent
         {
             get => _persent;
-            set
-            {
-                if (SetProperty(ref _persent, value))
-                    NotifyAnoutChangeTotalPrice();
-            }
+            set => SetProperty(ref _persent, value);
         }
     
     
         public bool IsNDS
         {
             get => _isNDS;
-            set
-            {
-                if (SetProperty(ref _isNDS, value))
-                    NotifyAnoutChangeTotalPrice();
-            }
+            set => SetProperty(ref _isNDS, value);
         }
 
-        private void NotifyAnoutChangeTotalPrice()
+        //--------команды
+        public RelayCommand CalculateCommand { get; }
+        public RelayCommand ResetCommand { get; }
+        public RelayCommand CopyCommand { get; }
+
+        // методы, с совпадабщей сигнатурой для записи в команды
+
+        private void Calculate()
         {
-            OnPropertyChanged(nameof(TotalPrice));
+            TotalPrice = _calculator.FinalPrice(_price, _persent, _isNDS);
         }
+
+        private void Reset()
+        {
+            Price = 5000m;
+            Persent = 10m;
+            IsNDS = true;
+            TotalPrice = 0m;
+        }
+
+        private void Copy()
+        {
+            Clipboard.SetText(TotalPrice.ToString());
+        }
+
     }
 }

@@ -31,8 +31,8 @@
         <Label Content="Скидка" Grid.Row="1" Grid.Column="0" HorizontalAlignment="Right"
                 VerticalAlignment="Center"/>
         
-        <Label Content="Итоговая стоимость" Grid.Row="4" Grid.Column="0" HorizontalAlignment="Right"
-               VerticalAlignment="Center"/>
+        <Label Content="Итоговая стоимость" Grid.Row="3" Grid.Column="0" HorizontalAlignment="Right"
+               />
 
         <TextBox  Grid.Row="0" Grid.Column="1" Margin="10" Height="30"
                  VerticalContentAlignment="Center" HorizontalContentAlignment="Center"  
@@ -43,7 +43,17 @@
         <CheckBox  Content="Включить НДС" Grid.Row="2" Grid.Column="1" Margin="10"
                   VerticalContentAlignment="Center" 
                    IsChecked="{Binding IsNDS}"/>
-        <TextBlock  Grid.Row="4" Grid.Column="1" Margin="10"
+        <TextBlock  Grid.Row="3" Grid.Column="1" Margin="10"
                     Text="{Binding TotalPrice}"/>
+
+        <StackPanel Orientation="Horizontal" Grid.Row="4" Grid.ColumnSpan="2"
+                    HorizontalAlignment="Center">
+            <Button Command="{Binding CalculateCommand}" Content="Рассчитать"
+                    Width="110" Margin="3"/>
+            <Button Command="{Binding ResetCommand}" Content="Сбросить"
+                    Width="110" Margin="3"/>
+            <Button Command="{Binding CopyCommand}" Content="Скопировать"
+                    Width="110" Margin="3"/>
+        </StackPanel>
     </Grid>
 </Window>
