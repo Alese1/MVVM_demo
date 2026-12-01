@@ -57,6 +57,7 @@ namespace MVVM_demo.ViewModels
         public RelayCommand CopyCommand { get; }
 
         // методы, с совпадабщей сигнатурой для записи в команды
+
         private void Calculate()
         {
             TotalPrice = _calculator.FinalPrice(_price, _persent, _isNDS);
